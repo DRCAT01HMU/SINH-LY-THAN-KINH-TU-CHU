@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic Tĩnh: Hệ Thần Kinh Tự Chủ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #334155;
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: #2563eb;
+            border-radius: 2px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: all 0.3s ease-in-out;
+            border: 1px solid #e2e8f0;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .animated-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animated-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .option-btn.correct {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #166534;
+        }
+        .option-btn.incorrect {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+        <!-- HERO SECTION -->
+        <header class="text-center py-16 animated-section">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-800 tracking-tight">
+                <span class="text-blue-600">Hệ Thần Kinh Tự Chủ</span>
+            </h1>
+            <p class="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-slate-500">
+                Khám phá "nhạc trưởng" thầm lặng điều khiển các chức năng tự động của cơ thể, từ nhịp tim đến hơi thở, thông qua infographic tương tác này.
+            </p>
+        </header>
+
+        <!-- COMPARISON SECTION -->
+        <section id="comparison" class="py-12 animated-section">
+            <h2 class="section-title text-3xl font-bold text-slate-800">Đối Đầu Trực Tiếp</h2>
+            <div class="mt-8 card p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                    <!-- Headers -->
+                    <div class="flex items-center gap-4">
+                        <span class="text-3xl">⚡</span>
+                        <h3 class="text-2xl font-bold text-red-500">HỆ GIAO CẢM</h3>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-3xl">🧘</span>
+                        <h3 class="text-2xl font-bold text-green-500">HỆ PHÓ GIAO CẢM</h3>
+                    </div>
+                    <!-- Divider -->
+                    <div class="col-span-1 md:col-span-2 border-t my-2"></div>
+                    <!-- Content Rows -->
+                    <p class="text-lg font-semibold italic text-red-600">"Chiến đấu hay Bỏ chạy"</p>
+                    <p class="text-lg font-semibold italic text-green-600">"Nghỉ ngơi & Tiêu hóa"</p>
+
+                    <p>Huy động năng lượng, chuẩn bị cho căng thẳng.</p>
+                    <p>Bảo tồn năng lượng, thúc đẩy phục hồi.</p>
+                    
+                    <p><strong class="font-semibold text-slate-900">Trung tâm:</strong> Tủy sống (T1 - L2)</p>
+                    <p><strong class="font-semibold text-slate-900">Trung tâm:</strong> Thân não & Tủy cùng</p>
+                    
+                    <p><strong class="font-semibold text-slate-900">Sợi TK:</strong> Tiền hạch ngắn, Hậu hạch dài</p>
+                    <p><strong class="font-semibold text-slate-900">Sợi TK:</strong> Tiền hạch dài, Hậu hạch ngắn</p>
+                    
+                    <p><strong class="font-semibold text-slate-900">Chất dẫn truyền:</strong> Noradrenalin (NA)</p>
+                    <p><strong class="font-semibold text-slate-900">Chất dẫn truyền:</strong> Acetylcholin (ACh)</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- RADAR CHART SECTION -->
+        <section id="profile" class="py-12 animated-section">
+            <h2 class="section-title text-3xl font-bold text-slate-800">Hồ Sơ Hoạt Động</h2>
+            <div class="mt-8 card p-6 md:p-8">
+                <p class="text-center max-w-2xl mx-auto mb-8 text-slate-500">Biểu đồ radar thể hiện mức độ ảnh hưởng (Tăng/Giảm) của hai hệ thống lên các chức năng chính, cho thấy sự đối lập hoàn hảo của chúng.</p>
+                <div class="chart-container">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ORGAN EFFECTS SECTION -->
+        <section id="effects" class="py-12 animated-section">
+            <h2 class="section-title text-3xl font-bold text-slate-800">Phân Tích Chi Tiết Từng Cơ Quan</h2>
+            <p class="max-w-3xl mb-8 text-slate-500">Chọn một cơ quan để xem hệ Giao cảm và Phó giao cảm tác động đối lập lên nó như thế nào trên biểu đồ.</p>
+            
+            <div class="flex flex-wrap justify-start gap-3 md:gap-4 mb-8">
+                <button class="organ-btn bg-blue-600 text-white py-2 px-4 rounded-full font-semibold" data-organ="heart"><i class="fa-solid fa-heart-pulse mr-2"></i>Tim</button>
+                <button class="organ-btn bg-white text-slate-700 py-2 px-4 rounded-full font-semibold border" data-organ="lungs"><i class="fa-solid fa-lungs mr-2"></i>Phổi</button>
+                <button class="organ-btn bg-white text-slate-700 py-2 px-4 rounded-full font-semibold border" data-organ="eyes"><i class="fa-solid fa-eye mr-2"></i>Mắt</button>
+                <button class="organ-btn bg-white text-slate-700 py-2 px-4 rounded-full font-semibold border" data-organ="gut"><i class="fa-solid fa-utensils mr-2"></i>Ruột</button>
+                <button class="organ-btn bg-white text-slate-700 py-2 px-4 rounded-full font-semibold border" data-organ="bladder"><i class="fa-solid fa-droplet mr-2"></i>Bàng quang</button>
+            </div>
+
+            <div class="card p-6 md:p-8">
+                <h3 id="organ-title" class="text-2xl font-bold text-center mb-6">Tác dụng lên Tim</h3>
+                <div class="chart-container h-64 md:h-72">
+                    <canvas id="organChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHARMACOLOGY SECTION -->
+        <section id="pharmacology" class="py-12 animated-section">
+            <h2 class="section-title text-3xl font-bold text-slate-800">Góc Nhìn Dược Lý</h2>
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card p-6">
+                    <h4 class="font-bold text-lg text-red-600 flex items-center gap-2"><i class="fa-solid fa-bolt"></i>Cường Giao Cảm</h4>
+                    <p class="text-sm mt-2">Bắt chước/tăng cường tác dụng hệ giao cảm.</p>
+                    <p class="mt-4 text-sm"><strong class="font-semibold">Ví dụ:</strong> Adrenalin, Albuterol</p>
+                </div>
+                <div class="card p-6">
+                    <h4 class="font-bold text-lg text-red-800 flex items-center gap-2"><i class="fa-solid fa-ban"></i>Liệt Giao Cảm</h4>
+                    <p class="text-sm mt-2">Ức chế/đối kháng tác dụng hệ giao cảm.</p>
+                    <p class="mt-4 text-sm"><strong class="font-semibold">Ví dụ:</strong> Propranolol, Prazosin</p>
+                </div>
+                <div class="card p-6">
+                    <h4 class="font-bold text-lg text-green-600 flex items-center gap-2"><i class="fa-solid fa-leaf"></i>Cường Phó Giao Cảm</h4>
+                    <p class="text-sm mt-2">Bắt chước/tăng cường tác dụng hệ phó giao cảm.</p>
+                    <p class="mt-4 text-sm"><strong class="font-semibold">Ví dụ:</strong> Pilocarpin, Neostigmin</p>
+                </div>
+                <div class="card p-6">
+                    <h4 class="font-bold text-lg text-green-800 flex items-center gap-2"><i class="fa-solid fa-power-off"></i>Liệt Phó Giao Cảm</h4>
+                    <p class="text-sm mt-2">Ức chế/đối kháng tác dụng hệ phó giao cảm.</p>
+                    <p class="mt-4 text-sm"><strong class="font-semibold">Ví dụ:</strong> Atropin, Scopolamin</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLINICAL CASES SECTION -->
+        <section id="clinical" class="py-12 animated-section">
+            <h2 class="section-title text-3xl font-bold text-slate-800">Tình Huống Lâm Sàng</h2>
+            <div id="static-cases-container" class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Static Case 1 -->
+                <div class="card p-6">
+                    <div class="case-content" data-case-id="1">
+                        <h4 class="font-bold text-lg text-blue-600">Case 1: Ngộ độc Phospho hữu cơ</h4>
+                        <p class="case-description mt-2">Một người nông dân được đưa vào cấp cứu trong tình trạng vã mồ hôi, chảy nước dãi, đồng tử co nhỏ như đầu đinh, phổi nhiều ran ẩm. Chẩn đoán là ngộ độc thuốc trừ sâu phospho hữu cơ.</p>
+                        <p class="case-question mt-4 font-semibold">Thuốc giải độc nào sau đây có tác dụng tái hoạt hóa men cholinesterase?</p>
+                        <div class="case-options mt-2 space-y-2">
+                            <button class="option-btn w-full text-left p-3 border rounded-lg" data-correct="false">Atropin</button>
+                            <button class="option-btn w-full text-left p-3 border rounded-lg" data-correct="true">Pralidoxime</button>
+                            <button class="option-btn w-full text-left p-3 border rounded-lg" data-correct="false">Adrenalin</button>
+                            <button class="option-btn w-full text-left p-3 border rounded-lg" data-correct="false">Diazepam</button>
+                        </div>
+                        <div class="case-explanation-container hidden mt-4 p-4 bg-slate-50 rounded-lg border-l-4 border-blue-500">
+                            <h5 class="font-bold text-slate-900">Giải thích:</h5>
+                            <p class="case-explanation mt-1 text-slate-600">Pralidoxime (một loại oxime) là thuốc giải độc nguyên nhân, có khả năng "kéo" phân tử phospho hữu cơ ra khỏi enzyme, giúp tái hoạt hóa cholinesterase. Atropin chỉ là thuốc điều trị triệu chứng muscarinic.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Static Case 2 -->
+                <div class="card p-6">
+                    <div class="case-content" data-case-id="2">
+                        <h4 class="font-bold text-lg text-blue-600">Case 2: Hội chứng kháng Cholinergic</h4>
+                        <p class="case-description mt-2">Một người phụ nữ lớn tuổi được tìm thấy trong tình trạng lú lẫn. Khám thấy da nóng, đỏ, khô; đồng tử giãn và nhịp tim 130 lần/phút. Bà có tiền sử dùng thuốc chống say tàu xe.</p>
+                        <p class="case-question mt-4 font-semibold">Hội chứng ngộ độc nào có khả năng xảy ra nhất ở bệnh nhân này?</p>
+                        <div class="case-options mt-2 space-y-2">
+                            <button class="option-btn w-full text-left p-3 border rounded-lg" data-correct="false">Hội chứng Serotonin</button>
+                            <button class="option-btn w-full text-left p-3 border rounded-lg" data-correct="true">Hội chứng kháng cholinergic</button>
+                            <button class="option-btn w-full text-left p-3 border rounded-lg" data-correct="false">Ngộ độc thuốc giống giao cảm</button>
+                            <button class="option-btn w-full text-left p-3 border rounded-lg" data-correct="false">Hội chứng an thần kinh ác tính</button>
+                        </div>
+                        <div class="case-explanation-container hidden mt-4 p-4 bg-slate-50 rounded-lg border-l-4 border-blue-500">
+                            <h5 class="font-bold text-slate-900">Giải thích:</h5>
+                            <p class="case-explanation mt-1 text-slate-600">Bệnh cảnh 'Nóng như thỏ, mù như dơi, khô như xương, đỏ như củ dền, điên như người làm mũ' là điển hình của hội chứng kháng cholinergic. Thuốc chống say tàu xe (scopolamine) có đặc tính kháng muscarinic mạnh.</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Static Case 3 -->
+                <div class="card p-6 md:col-span-2">
+                     <div class="case-content" data-case-id="3">
+                        <h4 class="font-bold text-lg text-blue-600">Case 3: Tác dụng phụ của thuốc chẹn Beta</h4>
+                        <p class="case-description mt-2">Một bệnh nhân nam 68 tuổi, có tiền sử tăng huyết áp và đái tháo đường type 2, được kê đơn metoprolol. Vài tuần sau, ông than phiền cảm thấy mệt mỏi và nhận thấy các triệu chứng run tay, vã mồ hôi khi đói không còn rõ rệt như trước.</p>
+                        <p class="case-question mt-4 font-semibold">Tác dụng nào của metoprolol giải thích cho việc che lấp các triệu chứng của bệnh nhân?</p>
+                        <div class="case-options mt-2 space-y-2">
+                            <button class="option-btn w-full text-left p-3 border rounded-lg" data-correct="false">Tác dụng kháng cholinergic.</button>
+                            <button class="option-btn w-full text-left p-3 border rounded-lg" data-correct="false">Chẹn receptor beta-2 ở phế quản.</button>
+                            <button class="option-btn w-full text-left p-3 border rounded-lg" data-correct="true">Chẹn receptor beta-1, làm giảm đáp ứng giao cảm với hạ đường huyết.</button>
+                            <button class="option-btn w-full text-left p-3 border rounded-lg" data-correct="false">Gây tăng đường huyết trực tiếp.</button>
+                        </div>
+                        <div class="case-explanation-container hidden mt-4 p-4 bg-slate-50 rounded-lg border-l-4 border-blue-500">
+                            <h5 class="font-bold text-slate-900">Giải thích:</h5>
+                            <p class="case-explanation mt-1 text-slate-600">Thuốc chẹn beta ức chế đáp ứng của hệ giao cảm, bao gồm các triệu chứng báo động sớm của hạ đường huyết như run tay và tim đập nhanh. Điều này đặc biệt nguy hiểm ở bệnh nhân đái tháo đường đang dùng thuốc hạ đường huyết.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center py-8 mt-8 border-t border-slate-200 animated-section">
+            <p class="text-sm text-slate-500">Dữ liệu được biên soạn bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Data for organ chart
+            const organData = {
+                heart: { title: 'Tác dụng lên Tim', labels: ['Nhịp tim', 'Lực co bóp'], sympathetic: [1, 1], parasympathetic: [-1, -0.5] },
+                lungs: { title: 'Tác dụng lên Phổi', labels: ['Cơ trơn phế quản', 'Tuyến phế quản'], sympathetic: [1, -0.5], parasympathetic: [-1, 1] },
+                eyes: { title: 'Tác dụng lên Mắt', labels: ['Đồng tử', 'Cơ thể mi'], sympathetic: [1, -0.5], parasympathetic: [-1, 1] },
+                gut: { title: 'Tác dụng lên Ống Tiêu Hóa', labels: ['Nhu động ruột', 'Cơ thắt'], sympathetic: [-1, 1], parasympathetic: [1, -1] },
+                bladder: { title: 'Tác dụng lên Bàng Quang', labels: ['Cơ chóp (Detrusor)', 'Cơ thắt trong'], sympathetic: [-1, 1], parasympathetic: [1, -1] }
+            };
+
+            const organTitle = document.getElementById('organ-title');
+            const organButtons = document.querySelectorAll('.organ-btn');
+            const organCtx = document.getElementById('organChart').getContext('2d');
+            let organChart;
+
+            function createOrUpdateOrganChart(organKey) {
+                const data = organData[organKey];
+                organTitle.textContent = data.title;
+
+                if (organChart) {
+                    organChart.destroy();
+                }
+
+                organChart = new Chart(organCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: data.labels,
+                        datasets: [
+                            { label: 'Hệ Giao Cảm', data: data.sympathetic, backgroundColor: 'rgba(239, 68, 68, 0.7)', borderColor: 'rgb(239, 68, 68)', borderWidth: 1 },
+                            { label: 'Hệ Phó Giao Cảm', data: data.parasympathetic, backgroundColor: 'rgba(34, 197, 94, 0.7)', borderColor: 'rgb(34, 197, 94)', borderWidth: 1 }
+                        ]
+                    },
+                    options: {
+                        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                        scales: {
+                            x: { ticks: { callback: (v) => v === 1 ? 'Tăng' : v === -1 ? 'Giảm' : '' }, grid: { display: false } },
+                            y: { grid: { display: false } }
+                        },
+                        plugins: {
+                            legend: { position: 'bottom' },
+                            tooltip: {
+                                callbacks: {
+                                    label: (ctx) => `${ctx.dataset.label}: ${ctx.raw > 0 ? 'Tăng' : 'Giảm'}`,
+                                    title: (items) => Array.isArray(items[0].label) ? items[0].label.join(' ') : items[0].label
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            organButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    organButtons.forEach(btn => {
+                        btn.classList.remove('bg-blue-600', 'text-white');
+                        btn.classList.add('bg-white', 'text-slate-700');
+                    });
+                    button.classList.add('bg-blue-600', 'text-white');
+                    button.classList.remove('bg-white', 'text-slate-700');
+                    createOrUpdateOrganChart(button.dataset.organ);
+                });
+            });
+
+            // Radar Chart
+            const radarCtx = document.getElementById('radarChart').getContext('2d');
+            new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Nhịp tim', 'Tiêu hóa', 'Giãn phế quản', 'Giãn đồng tử', 'Huy động năng lượng'],
+                    datasets: [{
+                        label: 'Hệ Giao Cảm', data: [5, 1, 5, 5, 5], fill: true,
+                        backgroundColor: 'rgba(239, 68, 68, 0.2)', borderColor: 'rgb(239, 68, 68)',
+                        pointBackgroundColor: 'rgb(239, 68, 68)', pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff', pointHoverBorderColor: 'rgb(239, 68, 68)'
+                    }, {
+                        label: 'Hệ Phó Giao Cảm', data: [1, 5, 1, 1, 1], fill: true,
+                        backgroundColor: 'rgba(34, 197, 94, 0.2)', borderColor: 'rgb(34, 197, 94)',
+                        pointBackgroundColor: 'rgb(34, 197, 94)', pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff', pointHoverBorderColor: 'rgb(34, 197, 94)'
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    elements: { line: { tension: 0.1, borderWidth: 2 } },
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e2e8f0' }, grid: { color: '#e2e8f0' },
+                            pointLabels: { font: { size: 14, weight: '600' }, color: '#475569' },
+                            ticks: { backdropColor: 'transparent', stepSize: 2, callback: (v) => v === 5 ? 'Cao' : v === 3 ? 'TB' : v === 1 ? 'Thấp' : '' },
+                            min: 0, max: 5
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                title: (items) => Array.isArray(items[0].label) ? items[0].label.join(' ') : items[0].label
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Initial organ chart
+            createOrUpdateOrganChart('heart');
+
+            // Static Case Interaction
+            const caseContents = document.querySelectorAll('.case-content');
+            caseContents.forEach(caseDiv => {
+                const optionButtons = caseDiv.querySelectorAll('.option-btn');
+                const explanationContainer = caseDiv.querySelector('.case-explanation-container');
+                
+                optionButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const isCorrect = button.dataset.correct === 'true';
+
+                        if (isCorrect) {
+                            button.classList.add('correct');
+                        } else {
+                            button.classList.add('incorrect');
+                        }
+
+                        optionButtons.forEach(btn => {
+                            if (btn.dataset.correct === 'true') {
+                                btn.classList.add('correct');
+                            }
+                            btn.disabled = true;
+                        });
+
+                        explanationContainer.classList.remove('hidden');
+                    });
+                });
+            });
+
+            // Scroll Animation
+            const animatedSections = document.querySelectorAll('.animated-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            animatedSections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
